@@ -6,10 +6,12 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "check-media-size": "node scripts/check-media-size.js"
+    "check-media-size": "node scripts/check-media-size.js",
+    "check-content": "node scripts/check-content.js"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^2.0.1"
+    "@11ty/eleventy": "^2.0.1",
+    "gray-matter": "^4.0.3"
   },
   "dependencies": {
     "@11ty/eleventy-img": "^7.0.0",
