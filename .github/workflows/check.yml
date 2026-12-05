@@ -1,0 +1,26 @@
+name: Check pull request
+
+# Runs the same install + build that deploy.yml runs on `main`, minus the
+# Cloudflare upload, so a PR that would break the deploy is red before it merges.
+# Does not cover direct pushes to `main` (the CMS publishes that way) --
+# deploy.yml still fails closed for those.
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+      - run: npm run check-content
+      - run: npm run build

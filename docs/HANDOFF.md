@@ -240,6 +240,17 @@ something's broken.
 5. **DNSSEC is enabled on the `udfgov.cc` zone** (has an RRSIG/DS chain at Spaceship).
    It validates fine (confirmed via `dig +dnssec`), but don't be surprised if it shows
    up in diagnostics — it's expected, not a misconfiguration.
+6. **An unquoted `: ` in front matter breaks the whole deploy.** `title: A: B` is
+   invalid YAML (it reads as a nested mapping), so Eleventy throws, writes **0 files**,
+   and `deploy.yml` fails at `npm run build` -- no article publishes until it is fixed.
+   This happened 2026-12-04 (~17 h of failed deploys; fixed in PR #2). Decap CMS quotes
+   such values itself; the risk is files edited by hand or by a tool. **Quote any title
+   or summary that contains `: `** (`title: "A: B"`). `npm run check-content` parses
+   every content file's front matter the way the build does and names the file and
+   line; `.github/workflows/check.yml` runs it, plus the build, on every pull request.
+   The check cannot cover the CMS or a direct push to `main` -- the CMS commits straight
+   to `main` (`publish_mode: simple`), and requiring the check there would likely block
+   publishing -- so for hand edits prefer a branch + PR, which gets the check first.
 
 ## Open items
 
@@ -272,6 +283,9 @@ something's broken.
 cd /Users/hashin/Documents/GitHub/udfgov
 npm run build
 cd _site && python3 -m http.server 8199   # then browse http://localhost:8199
+
+# Validate every content file's front matter (fast; also runs on every PR)
+npm run check-content
 
 # Check latest deploy status
 gh run list --repo hashin/udfgov --limit 5

@@ -19,3 +19,7 @@ Identity/invite setup, DNS at Spaceship).
 npm install
 npm run start
 ```
+
+Before pushing a hand-edited content file, run `npm run check-content` — it catches invalid
+front matter (e.g. an unquoted `: ` in a title) that would otherwise fail the deploy.
+See gotcha 6 in [`docs/HANDOFF.md`](docs/HANDOFF.md).
